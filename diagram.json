@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "author": "André Luis de Oliveira",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-esp32-devkit-v1", "id": "esp", "top": -6.5, "left": 167.8, "attrs": {} },
+    { "type": "wokwi-potentiometer", "id": "pot1", "top": 97.9, "left": -115.4, "attrs": { "value": "20" } },
+    { "type": "wokwi-dht22", "id": "dht1", "top": -96.9, "left": -76.2, "attrs": { "temperature": "26", "humidity": "65" } },
+    { "type": "wokwi-relay-module", "id": "relay1", "top": 219.0, "left": -103.0, "attrs": {} },
+    { "type": "wokwi-led", "id": "led1", "top": 207.6, "left": 164.2, "attrs": { "color": "blue", "label": "Bomba" } },
+    { "type": "wokwi-resistor", "id": "r1", "top": 245.6, "left": 223.6, "attrs": { "value": "220" } }
+  ],
+  "connections": [
+    [ "esp:3V3", "pot1:VCC", "red", [ "h0" ] ],
+    [ "esp:GND.1", "pot1:GND", "black", [ "h0" ] ],
+    [ "esp:D34", "pot1:SIG", "orange", [ "h0" ] ],
+
+    [ "esp:3V3", "dht1:VCC", "red", [ "h0" ] ],
+    [ "esp:GND.1", "dht1:GND", "black", [ "h0" ] ],
+    [ "esp:D15", "dht1:SDA", "green", [ "h0" ] ],
+
+    [ "esp:D26", "relay1:IN", "green", [ "h0" ] ],
+    [ "esp:3V3", "relay1:VCC", "red", [ "h0" ] ],
+    [ "esp:GND.1", "relay1:GND", "black", [ "h0" ] ],
+
+    [ "esp:D27", "led1:A", "blue", [ "h0" ] ],
+    [ "led1:C", "r1:1", "black", [ "h0" ] ],
+    [ "r1:2", "esp:GND.1", "black", [ "h0" ] ]
+  ],
+  "dependencies": {}
+}
